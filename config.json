@@ -1,0 +1,167 @@
+{
+  "input_dir": "input",
+  "output_dir": "output",
+  "output_suffix": "_redy",
+  "fps": 30,
+
+  "image_extensions": [".jpg", ".jpeg", ".png", ".webp"],
+  "video_extensions": [".mp4", ".mov", ".mkv", ".webm"],
+
+  "naming_mode": "exact_or_contains",
+  "numeric_frame_detection": {
+    "enabled": true,
+    "first_frame_parity": "odd",
+    "last_frame_parity": "even"
+  },
+
+  "naming": {
+    "first_frame_names": [
+      "first",
+      "first frame",
+      "first_frame",
+      "frame1",
+      "1",
+      "01",
+      "1.1",
+      "start"
+    ],
+    "last_frame_names": [
+      "last",
+      "last frame",
+      "last_frame",
+      "frame2",
+      "2",
+      "02",
+      "1.2",
+      "end"
+    ],
+    "video_names": [
+      "video",
+      "ai video",
+      "ai_video",
+      "result",
+      "render",
+      "final"
+    ]
+  },
+
+  "layout_mode": "auto",
+  "active_layout": "square_1x1",
+  "fallback_layout": "square_1x1",
+  "auto_detection_source": "all",
+
+  "aspect_ratio_detection": {
+    "square_1x1": {
+      "target_ratio": 1.0,
+      "min_ratio": 0.95,
+      "max_ratio": 1.05
+    },
+    "vertical_9x16": {
+      "target_ratio": 0.5625,
+      "min_ratio": 0.54,
+      "max_ratio": 0.59
+    },
+    "widescreen_16x9": {
+      "target_ratio": 1.7778,
+      "min_ratio": 1.7,
+      "max_ratio": 1.85
+    }
+  },
+
+  "layouts": {
+    "square_1x1": {
+      "template_path": "assets/template.png",
+      "fit_mode": "cover",
+      "slots": {
+        "first": {
+          "x": 126,
+          "y": 597,
+          "w": 334,
+          "h": 334
+        },
+        "last": {
+          "x": 622,
+          "y": 597,
+          "w": 334,
+          "h": 334
+        },
+        "video": {
+          "x": 248,
+          "y": 1084,
+          "w": 583,
+          "h": 580
+        }
+      }
+    },
+
+    "vertical_9x16": {
+      "template_path": "assets/template.png",
+      "fit_mode": "cover",
+      "slots": {
+        "first": {
+          "x": 664,
+          "y": 601,
+          "w": 244,
+          "h": 436
+        },
+        "last": {
+          "x": 171,
+          "y": 601,
+          "w": 244,
+          "h": 436
+        },
+        "video": {
+          "x": 345,
+          "y": 1099,
+          "w": 389,
+          "h": 697
+        }
+      }
+    },
+
+    "widescreen_16x9": {
+      "template_path": "assets/template.png",
+      "fit_mode": "cover",
+      "slots": {
+        "first": {
+          "x": 55,
+          "y": 647,
+          "w": 408,
+          "h": 228
+        },
+        "last": {
+          "x": 620,
+          "y": 647,
+          "w": 408,
+          "h": 228
+        },
+        "video": {
+          "x": 122,
+          "y": 1117,
+          "w": 835,
+          "h": 466
+        }
+      }
+    }
+  },
+
+  "render": {
+    "video_codec": "libx264",
+    "audio_codec": "aac",
+    "pixel_format": "yuv420p",
+    "overwrite": true,
+    "copy_audio_if_present": true,
+    "shortest": true
+  },
+
+  "music": {
+    "enabled": true,
+    "directory": "assets/music",
+    "extensions": [".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg", ".opus"]
+  },
+
+  "logging": {
+    "enabled": true,
+    "log_file": "render_log.txt"
+  }
+}

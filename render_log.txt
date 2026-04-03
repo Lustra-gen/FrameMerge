@@ -1,0 +1,427 @@
+[ERROR] 22: Не найден first frame в папке: C:\Projects\FrameMerge\input\22
+------------------------------------------------------------
+[INFO] Папка: 785ye
+[INFO] First: first.jpeg
+[INFO] Last: last.jpeg
+[INFO] Video: kling_20260326_Image_to_Video____________3472_0.mp4
+[INFO] Layout: square_1x1
+[INFO] Output: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[INFO] Папка: 785ye
+[INFO] First: first.jpeg
+[INFO] Last: last.jpeg
+[INFO] Video: kling_20260326_Image_to_Video____________3472_0.mp4
+[INFO] Layout: square_1x1
+[INFO] Output: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[INFO] Папка: 785ye
+[INFO] First: first.jpeg
+[INFO] Last: last.jpeg
+[INFO] Video: kling_20260326_Image_to_Video____________3472_0.mp4
+[INFO] Layout: square_1x1
+[INFO] Output: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[13:58:16] ======================================================================
+[13:58:16] [START] Запуск FrameMerge
+[13:58:16] [CONFIG] Файл конфига: C:\Projects\FrameMerge\config.json
+[13:58:16] [SCAN] Найдено папок для обработки: 1
+[13:58:16] ======================================================================
+[13:58:16] [CASE 1/1] Начало обработки папки: 785ye
+[13:58:16] [STAGE] Поиск файлов...
+[13:58:16] [FOUND] First: first.jpeg
+[13:58:16] [FOUND] Last: last.jpeg
+[13:58:16] [FOUND] Video: kling_20260326_Image_to_Video____________3472_0.mp4
+[13:58:16] [STAGE] Анализ размеров и aspect ratio...
+[13:58:16] [MEDIA] First size: 1024x1024
+[13:58:16] [MEDIA] Last size: 1024x1024
+[13:58:16] [MEDIA] Video size: 1440x1440
+[13:58:16] [MEDIA] Video duration: 00:00:10
+[13:58:16] [SELECT] Выбран layout: square_1x1
+[13:58:16] [TEMPLATE] Используется шаблон: C:\Projects\FrameMerge\assets\template.png
+[13:58:16] [SLOT] First: x=126 y=597 w=334 h=334
+[13:58:16] [SLOT] Last:  x=622 y=597 w=334 h=334
+[13:58:16] [SLOT] Video: x=248 y=1084 w=583 h=580
+[13:58:16] [STAGE] Сборка FFmpeg-команды...
+[13:58:16] [OUTPUT] Итоговый файл: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[13:58:16] [STAGE] Рендер видео...
+[13:58:16] [STAGE] Запуск FFmpeg...
+[13:58:16] [CMD] ffmpeg -y -loop 1 -i C:\Projects\FrameMerge\assets\template.png -loop 1 -i C:\Projects\FrameMerge\input\785ye\first.jpeg -loop 1 -i C:\Projects\FrameMerge\input\785ye\last.jpeg -i C:\Projects\FrameMerge\input\785ye\kling_20260326_Image_to_Video____________3472_0.mp4 -filter_complex [1:v]scale=334:334:force_original_aspect_ratio=increase,crop=334:334[first];[2:v]scale=334:334:force_original_aspect_ratio=increase,crop=334:334[last];[3:v]scale=583:580:force_original_aspect_ratio=increase,crop=583:580[vid];[0:v][first]overlay=126:597[tmp1];[tmp1][last]overlay=622:597[tmp2];[tmp2][vid]overlay=248:1084,format=yuv420p[vout] -map [vout] -c:v libx264 -pix_fmt yuv420p -r 30 -map 3:a? -c:a aac -shortest C:\Projects\FrameMerge\output\kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[14:08:35] ======================================================================
+[14:08:35] [START] Запуск FrameMerge
+[14:08:35] [CONFIG] Файл конфига: C:\Projects\FrameMerge\config.json
+[14:08:35] [SCAN] Найдено папок для обработки: 1
+[14:08:35] ======================================================================
+[14:08:35] [CASE 1/1] Начало обработки папки: 785ye
+[14:08:35] [STAGE] Поиск файлов...
+[14:08:35] [FOUND] First: first.jpeg
+[14:08:35] [FOUND] Last: last.jpeg
+[14:08:35] [FOUND] Video: kling_20260326_Image_to_Video____________3472_0.mp4
+[14:08:35] [STAGE] Анализ размеров и aspect ratio...
+[14:08:35] [MEDIA] First size: 1024x1024
+[14:08:35] [MEDIA] Last size: 1024x1024
+[14:08:35] [MEDIA] Video size: 1440x1440
+[14:08:35] [MEDIA] Video duration: 00:00:10
+[14:08:36] [SELECT] Выбран layout: square_1x1
+[14:08:36] [TEMPLATE] Используется шаблон: C:\Projects\FrameMerge\assets\template.png
+[14:08:36] [SLOT] First: x=126 y=597 w=334 h=334
+[14:08:36] [SLOT] Last:  x=622 y=597 w=334 h=334
+[14:08:36] [SLOT] Video: x=248 y=1084 w=583 h=580
+[14:08:36] [STAGE] Сборка FFmpeg-команды...
+[14:08:36] [OUTPUT] Итоговый файл: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[14:08:36] [STAGE] Рендер видео...
+[14:08:36] [STAGE] Запуск FFmpeg...
+[14:08:36] [CMD] ffmpeg -y -loop 1 -i C:\Projects\FrameMerge\assets\template.png -loop 1 -i C:\Projects\FrameMerge\input\785ye\first.jpeg -loop 1 -i C:\Projects\FrameMerge\input\785ye\last.jpeg -i C:\Projects\FrameMerge\input\785ye\kling_20260326_Image_to_Video____________3472_0.mp4 -filter_complex [1:v]scale=334:334:force_original_aspect_ratio=increase,crop=334:334[first];[2:v]scale=334:334:force_original_aspect_ratio=increase,crop=334:334[last];[3:v]scale=583:580:force_original_aspect_ratio=increase,crop=583:580[vid];[0:v][first]overlay=126:597[tmp1];[tmp1][last]overlay=622:597[tmp2];[tmp2][vid]overlay=248:1084,format=yuv420p[vout] -map [vout] -c:v libx264 -pix_fmt yuv420p -r 30 -map 3:a? -c:a aac -shortest C:\Projects\FrameMerge\output\kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[14:09:48] Найдено папок: 1
+[14:09:48] [1/1] Папка: 785ye
+[14:09:48]   First: first.jpeg
+[14:09:48]   Last: last.jpeg
+[14:09:48]   Video: kling_20260326_Image_to_Video____________3472_0.mp4
+[14:09:48]   Layout: square_1x1
+[14:09:48]   Output: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[14:09:48]   Рендер...
+[14:28:05] Найдено папок: 1
+[14:28:05] [1/1] Обработка: 785ye
+[14:28:05]   Найдены файлы: first=first.jpeg, last=last.jpeg, video=kling_20260326_Image_to_Video____________3472_0.mp4
+[14:28:05]   Layout: square_1x1
+[14:28:05]   Длительность input video: 10.083 сек
+[14:28:05]   Output: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[14:28:05]   Рендер начат
+[14:28:08]   Рендер завершен за 00:00:02.66
+[14:28:08] Успешно: 1
+[14:28:08] С ошибкой: 0
+[14:28:08] Общее время: 00:00:02.66
+[14:30:29] Найдено папок: 1
+[14:30:29] [1/1] Обработка: 785ye
+[14:30:29]   Найдены файлы: first=first.jpeg, last=last.jpeg, video=kling_20260326_Image_to_Video____________3472_0.mp4
+[14:30:29]   Layout: square_1x1
+[14:30:29]   Длительность input video: 10.083 сек
+[14:30:29]   Output: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[14:30:29]   Рендер начат
+[14:30:33]   Рендер завершен за 00:00:03.82
+[14:30:33] Успешно: 1
+[14:30:33] С ошибкой: 0
+[14:30:33] Общее время: 00:00:03.82
+[14:33:13] Найдено папок: 1
+[14:33:13] [1/1] Обработка: 785ye
+[14:33:13]   Найдены файлы: first=first.jpeg, last=last.jpeg, video=kling_20260326_Image_to_Video____________3472_0.mp4
+[14:33:14]   Layout: square_1x1
+[14:33:14]   Длительность input video: 10.083 сек
+[14:33:14]   Output: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[14:33:14]   Рендер начат
+[14:33:18]   Рендер завершен за 00:00:04.11
+[14:33:18] Успешно: 1
+[14:33:18] С ошибкой: 0
+[14:33:18] Общее время: 00:00:04.11
+[14:37:02] Найдено папок: 2
+[14:37:02] [1/2] Обработка: 33
+[14:37:02]   Ошибка: Не найден video в '33'. Файлы: 1.jpeg, 2.jpeg, View_of_Russian_202603261423.mp4
+[14:37:02] [2/2] Обработка: 785ye
+[14:37:02]   Найдены файлы: first=first.jpeg, last=last.jpeg, video=kling_20260326_Image_to_Video____________3472_0.mp4
+[14:37:02]   Layout: square_1x1
+[14:37:02]   Длительность input video: 10.083 сек
+[14:37:02]   Output: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[14:37:02]   Рендер начат
+[14:37:06]   Рендер завершен за 00:00:04.10
+[14:37:06] Успешно: 1
+[14:37:06] С ошибкой: 1
+[14:37:06] Общее время: 00:00:04.10
+[14:37:55] Найдено папок: 2
+[14:37:55] [1/2] Обработка: 33
+[14:37:55]   Ошибка: Не найден video в '33'. Файлы: 1.jpeg, 2.jpeg, View_of_Russian_202603261423.mp4
+[14:37:55] [2/2] Обработка: 785ye
+[14:37:55]   Найдены файлы: first=first.jpeg, last=last.jpeg, video=kling_20260326_Image_to_Video____________3472_0.mp4
+[14:37:55]   Layout: square_1x1
+[14:37:55]   Длительность input video: 10.083 сек
+[14:37:55]   Output: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[14:37:55]   Рендер начат
+[14:37:59]   Рендер завершен за 00:00:04.08
+[14:37:59] Успешно: 1
+[14:37:59] С ошибкой: 1
+[14:37:59] Общее время: 00:00:04.08
+[14:38:58] Найдено папок: 2
+[14:38:58] [1/2] Обработка: 33
+[14:38:58]   Ошибка: Не найден video в '33'. Файлы: 1.jpeg, 2.jpeg, View_of_Russian_202603261423.mp4
+[14:38:58] [2/2] Обработка: 785ye
+[14:38:58]   Найдены файлы: first=first.jpeg, last=last.jpeg, video=kling_20260326_Image_to_Video____________3472_0.mp4
+[14:38:58]   Layout: square_1x1
+[14:38:58]   Длительность input video: 10.083 сек
+[14:38:58]   Output: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[14:38:58]   Рендер начат
+[14:39:02]   Рендер завершен за 00:00:03.99
+[14:39:02] Успешно: 1
+[14:39:02] С ошибкой: 1
+[14:39:02] Общее время: 00:00:03.99
+[14:39:26] Найдено папок: 2
+[14:39:26] [1/2] Обработка: 33
+[14:39:26]   Найдены файлы: first=1.jpeg, last=2.jpeg, video=View_of_Russian_202603261423.mp4
+[14:39:26]   Layout: widescreen_16x9
+[14:39:26]   Длительность input video: 8.000 сек
+[14:39:26]   Output: View_of_Russian_202603261423_ready.mp4
+[14:39:26]   Рендер начат
+[14:39:29]   Рендер завершен за 00:00:02.90
+[14:39:29] [2/2] Обработка: 785ye
+[14:39:29]   Найдены файлы: first=first.jpeg, last=last.jpeg, video=kling_20260326_Image_to_Video____________3472_0.mp4
+[14:39:29]   Layout: square_1x1
+[14:39:29]   Длительность input video: 10.083 сек
+[14:39:29]   Output: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[14:39:29]   Рендер начат
+[14:39:33]   Рендер завершен за 00:00:04.05
+[14:39:33] Успешно: 2
+[14:39:33] С ошибкой: 0
+[14:39:33] Общее время: 00:00:06.96
+[14:46:28] Найдено папок: 2
+[14:46:28] [1/2] Обработка: 33
+[14:46:28]   Найдены файлы: first=1.jpeg, last=2.jpeg, video=View_of_Russian_202603261423.mp4
+[14:46:28]   Layout: widescreen_16x9
+[14:46:28]   Длительность input video: 8.000 сек
+[14:46:28]   Output: View_of_Russian_202603261423_ready.mp4
+[14:46:28]   Рендер начат
+[14:46:31]   Рендер завершен за 00:00:02.91
+[14:46:31] [2/2] Обработка: 785ye
+[14:46:31]   Найдены файлы: first=first.jpeg, last=last.jpeg, video=kling_20260326_Image_to_Video____________3472_0.mp4
+[14:46:31]   Layout: square_1x1
+[14:46:31]   Длительность input video: 10.083 сек
+[14:46:31]   Output: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[14:46:31]   Рендер начат
+[14:46:35]   Рендер завершен за 00:00:03.91
+[14:46:35] Успешно: 2
+[14:46:35] С ошибкой: 0
+[14:46:35] Общее время: 00:00:06.83
+[15:07:59] Найдено папок: 2
+[15:07:59] [1/2] Обработка: 33
+[15:07:59]   Найдены файлы: first=1.jpeg, last=2.jpeg, video=View_of_Russian_202603261423.mp4
+[15:07:59]   Layout: widescreen_16x9
+[15:07:59]   Длительность input video: 8.000 сек
+[15:07:59]   Output: View_of_Russian_202603261423_ready.mp4
+[15:07:59]   Рендер начат
+[15:08:01]   Рендер завершен за 00:00:02.97
+[15:08:01] [2/2] Обработка: 785ye
+[15:08:01]   Найдены файлы: first=first.jpeg, last=last.jpeg, video=kling_20260326_Image_to_Video____________3472_0.mp4
+[15:08:02]   Layout: square_1x1
+[15:08:02]   Длительность input video: 10.083 сек
+[15:08:02]   Output: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[15:08:02]   Рендер начат
+[15:08:06]   Рендер завершен за 00:00:04.13
+[15:08:06] Успешно: 2
+[15:08:06] С ошибкой: 0
+[15:08:06] Общее время: 00:00:07.10
+[15:14:24] Найдено папок: 2
+[15:14:24] [1/2] Обработка: 33
+[15:14:24]   Найдены файлы: first=1.jpeg, last=2.jpeg, video=View_of_Russian_202603261423.mp4
+[15:14:25]   Layout: widescreen_16x9
+[15:14:25]   Длительность input video: 8.000 сек
+[15:14:25]   Музыка: [14] Jaden Smith   -  GHOST (Instrumental).mp3
+[15:14:25]   Output: View_of_Russian_202603261423_ready.mp4
+[15:14:25]   Рендер начат
+[15:14:28]   Рендер завершен за 00:00:03.41
+[15:14:28] [2/2] Обработка: 785ye
+[15:14:28]   Найдены файлы: first=first.jpeg, last=last.jpeg, video=kling_20260326_Image_to_Video____________3472_0.mp4
+[15:14:28]   Layout: square_1x1
+[15:14:28]   Длительность input video: 10.083 сек
+[15:14:28]   Музыка: [14] Jaden Smith   -  GHOST (Instrumental).mp3
+[15:14:28]   Output: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[15:14:28]   Рендер начат
+[15:14:32]   Рендер завершен за 00:00:04.11
+[15:14:32] Успешно: 2
+[15:14:32] С ошибкой: 0
+[15:14:32] Общее время: 00:00:07.53
+[15:16:33] Найдено папок: 2
+[15:16:33] [1/2] Обработка: 33
+[15:16:33]   Найдены файлы: first=1.jpeg, last=2.jpeg, video=View_of_Russian_202603261423.mp4
+[15:16:33]   Layout: widescreen_16x9
+[15:16:33]   Длительность input video: 8.000 сек
+[15:16:33]   Музыка: [18] Big Baby Tape x Boulevard Depo - Konichiwa .mp3
+[15:16:34]   Output: View_of_Russian_202603261423_ready.mp4
+[15:16:34]   Рендер начат
+[15:16:36]   Рендер завершен за 00:00:02.83
+[15:16:36] [2/2] Обработка: 785ye
+[15:16:36]   Найдены файлы: first=first.jpeg, last=last.jpeg, video=kling_20260326_Image_to_Video____________3472_0.mp4
+[15:16:36]   Layout: square_1x1
+[15:16:36]   Длительность input video: 10.083 сек
+[15:16:36]   Музыка: [14] Jaden Smith   -  GHOST (Instrumental).mp3
+[15:16:36]   Output: kling_20260326_Image_to_Video____________3472_0_ready.mp4
+[15:16:36]   Рендер начат
+[15:16:40]   Рендер завершен за 00:00:03.98
+[15:16:40] Успешно: 2
+[15:16:40] С ошибкой: 0
+[15:16:40] Общее время: 00:00:06.81
+[23:05:32] Найдено папок: 0
+[23:05:32] Подпапки для обработки не найдены
+[23:05:47] Найдено папок: 0
+[23:05:47] Подпапки для обработки не найдены
+[23:05:47] JSON отчет: render_report_20260326_230547.json
+[23:06:40] Найдено папок: 6
+[23:06:40] [1/6] Обработка: 1
+[23:06:40]   Найдены файлы: first=1.png, last=2.png, video=kling_20260326_Image_to_Video_A_soft_min_4005_0.mp4
+[23:06:41]   Layout: square_1x1
+[23:06:41]   Длительность input video: 5.083 сек
+[23:06:41]   Музыка: [18] Big Baby Tape x Boulevard Depo - Konichiwa .mp3
+[23:06:41]   Output: kling_20260326_Image_to_Video_A_soft_min_4005_0_ready.mp4
+[23:06:41]   Рендер начат
+[23:08:49]   Ошибка: Команда завершилась с кодом 4294967284: [fc#0 @ 000001d8c954a080] Error while filtering: Cannot allocate memory
+[fc#0 @ 000001d8c954a080] Task finished with error code: -12 (Cannot allocate memory)
+[fc#0 @ 000001d8c954a080] Terminating thread with return code -12 (Cannot allocate memory)
+[23:08:49] [2/6] Обработка: 2
+[23:08:49]   Найдены файлы: first=1.png, last=2.png, video=kling_20260326_Image_to_Video_A_futurist_4024_0.mp4
+[23:08:49]   Layout: square_1x1
+[23:08:49]   Длительность input video: 5.083 сек
+[23:08:49]   Музыка: 1392429937_1-1.mp3
+[23:08:49]   Output: kling_20260326_Image_to_Video_A_futurist_4024_0_ready.mp4
+[23:08:49]   Рендер начат
+[23:09:01]   Рендер завершен за 00:00:11.69
+[23:09:01] [3/6] Обработка: 3
+[23:09:01]   Найдены файлы: first=1.png, last=2.png, video=kling_20260326_Image_to_Video_A_tall_gre_4046_0.mp4
+[23:09:01]   Layout: square_1x1
+[23:09:01]   Длительность input video: 5.083 сек
+[23:09:01]   Музыка: Crystal Castles - Transgender (Remix).mp3
+[23:09:01]   Output: kling_20260326_Image_to_Video_A_tall_gre_4046_0_ready.mp4
+[23:09:01]   Рендер начат
+[23:11:09]   Ошибка: Команда завершилась с кодом 4294967284: [fc#0 @ 00000171b6b6a080] Error while filtering: Cannot allocate memory
+[fc#0 @ 00000171b6b6a080] Task finished with error code: -12 (Cannot allocate memory)
+[fc#0 @ 00000171b6b6a080] Terminating thread with return code -12 (Cannot allocate memory)
+[23:11:09] [4/6] Обработка: 4
+[23:11:09]   Найдены файлы: first=1.png, last=2.png, video=kling_20260326_Image_to_Video_A_minimal__4103_0.mp4
+[23:11:09]   Layout: square_1x1
+[23:11:09]   Длительность input video: 5.083 сек
+[23:11:09]   Музыка: DVRST - Close Eyes.mp3
+[23:11:09]   Output: kling_20260326_Image_to_Video_A_minimal__4103_0_ready.mp4
+[23:11:09]   Рендер начат
+[23:11:20]   Рендер завершен за 00:00:10.97
+[23:11:20] [5/6] Обработка: 5
+[23:11:20]   Найдены файлы: first=1.png, last=2.png, video=kling_20260326_Image_to_Video_A_dark_nar_4102_0.mp4
+[23:11:20]   Layout: square_1x1
+[23:11:20]   Длительность input video: 5.083 сек
+[23:11:20]   Музыка: mixkit-driving-ambition-32.mp3
+[23:11:20]   Output: kling_20260326_Image_to_Video_A_dark_nar_4102_0_ready.mp4
+[23:11:20]   Рендер начат
+[23:13:29]   Ошибка: Команда завершилась с кодом 4294967284: [fc#0 @ 0000023e1346a840] Error while filtering: Cannot allocate memory
+[fc#0 @ 0000023e1346a840] Task finished with error code: -12 (Cannot allocate memory)
+[fc#0 @ 0000023e1346a840] Terminating thread with return code -12 (Cannot allocate memory)
+[23:13:29] [6/6] Обработка: 6
+[23:13:29]   Найдены файлы: first=1.png, last=2.png, video=kling_20260326_Image_to_Video_A_dreamy_s_4212_0.mp4
+[23:13:30]   Layout: square_1x1
+[23:13:30]   Длительность input video: 5.083 сек
+[23:13:30]   Музыка: [14] Jaden Smith   -  GHOST (Instrumental).mp3
+[23:13:30]   Output: kling_20260326_Image_to_Video_A_dreamy_s_4212_0_ready.mp4
+[23:13:30]   Рендер начат
+[23:13:42]   Рендер завершен за 00:00:13.25
+[23:13:42] Успешно: 3
+[23:13:42] С ошибкой: 3
+[23:13:42] Общее время: 00:07:02.55
+[23:13:42] JSON отчет: render_report_20260326_231342.json
+[17:42:04] Найдено папок: 14
+[17:42:04] [1/14] Обработка: 1
+[17:42:04]   Найдены файлы: first=1.png, last=2.png, video=kling_20260328_Image_to_Video_Inside_a_f_188_0.mp4
+[17:42:05]   Layout: square_1x1
+[17:42:05]   Длительность input video: 5.083 сек
+[17:42:05]   Музыка: [18] Big Baby Tape x Boulevard Depo - Konichiwa .mp3
+[17:42:05]   Output: 1_kling_20260328_Image_to_Video_Inside_a_f_188_0_redy.mp4
+[17:42:05]   Рендер начат
+[17:42:07]   Рендер завершен за 00:00:03.03
+[17:42:07] [2/14] Обработка: 2
+[17:42:07]   Найдены файлы: first=3.png, last=4.jpg, video=kling_20260327_Image_to_Video_A_rainy_ci_6107_0.mp4
+[17:42:08]   Layout: square_1x1
+[17:42:08]   Длительность input video: 5.083 сек
+[17:42:08]   Музыка: 1392429937_1-1.mp3
+[17:42:08]   Output: 2_kling_20260327_Image_to_Video_A_rainy_ci_6107_0_redy.mp4
+[17:42:08]   Рендер начат
+[17:42:12]   Рендер завершен за 00:00:04.25
+[17:42:12] [3/14] Обработка: 3
+[17:42:12]   Найдены файлы: first=5.png, last=6.png, video=kling_20260328_Image_to_Video_A_vast_sno_77_0.mp4
+[17:42:12]   Layout: square_1x1
+[17:42:12]   Длительность input video: 5.083 сек
+[17:42:12]   Музыка: Deatheater - UNDERGROUND.mp3
+[17:42:12]   Output: 3_kling_20260328_Image_to_Video_A_vast_sno_77_0_redy.mp4
+[17:42:12]   Рендер начат
+[17:42:14]   Рендер завершен за 00:00:02.38
+[17:42:14] [4/14] Обработка: 4
+[17:42:14]   Найдены файлы: first=7.png, last=8.png, video=kling_20260328_Image_to_Video_An_extreme_85_0.mp4
+[17:42:14]   Layout: square_1x1
+[17:42:14]   Длительность input video: 5.083 сек
+[17:42:14]   Музыка: adecvat-production-proletsya-alaya-krov-poet-devushki-file.mp3
+[17:42:14]   Output: 4_kling_20260328_Image_to_Video_An_extreme_85_0_redy.mp4
+[17:42:14]   Рендер начат
+[17:42:16]   Рендер завершен за 00:00:02.41
+[17:42:16] [5/14] Обработка: 5
+[17:42:16]   Найдены файлы: first=10.png, last=9.png, video=kling_20260328_Image_to_Video_A_minimal__158_0.mp4
+[17:42:17]   Layout: square_1x1
+[17:42:17]   Длительность input video: 5.083 сек
+[17:42:17]   Музыка: BROKENN_Perezvonyu.mp3
+[17:42:17]   Output: 5_kling_20260328_Image_to_Video_A_minimal__158_0_redy.mp4
+[17:42:17]   Рендер начат
+[17:42:19]   Рендер завершен за 00:00:02.24
+[17:42:19] [6/14] Обработка: 6
+[17:42:19]   Найдены файлы: first=1.png, last=2.png, video=1.4.mp4
+[17:42:19]   Layout: square_1x1
+[17:42:19]   Длительность input video: 5.042 сек
+[17:42:19]   Музыка: mixkit-driving-ambition-32.mp3
+[17:42:19]   Output: 6_1.4_redy.mp4
+[17:42:19]   Рендер начат
+[17:42:20]   Рендер завершен за 00:00:01.81
+[17:42:20] [7/14] Обработка: 7
+[17:42:20]   Найдены файлы: first=1.png, last=2.png, video=2.4.mp4
+[17:42:21]   Layout: square_1x1
+[17:42:21]   Длительность input video: 5.042 сек
+[17:42:21]   Музыка: [14] Jaden Smith   -  GHOST (Instrumental).mp3
+[17:42:21]   Output: 7_2.4_redy.mp4
+[17:42:21]   Рендер начат
+[17:42:22]   Рендер завершен за 00:00:01.88
+[17:42:22] [8/14] Обработка: 8
+[17:42:22]   Ошибка: Не найден video в '8'. Файлы: 1.png, 2.jpg
+[17:42:22] [9/14] Обработка: capita
+[17:42:22]   Найдены файлы: first=1.png, last=2.png, video=vid 1.mp4
+[17:42:22]   Layout: square_1x1
+[17:42:22]   Длительность input video: 8.583 сек
+[17:42:22]   Музыка: DVRST - Close Eyes.mp3
+[17:42:22]   Output: capita_vid 1_redy.mp4
+[17:42:22]   Рендер начат
+[17:42:29]   Рендер завершен за 00:00:07.21
+[17:42:29] [10/14] Обработка: hot chips
+[17:42:29]   Найдены файлы: first=1.png, last=2.png, video=vid 2.mp4
+[17:42:30]   Layout: square_1x1
+[17:42:30]   Длительность input video: 6.583 сек
+[17:42:30]   Музыка: 1581508743_n-o-m-i-n-a-l-everyday-anyone-datura-remix.mp3
+[17:42:30]   Output: hot chips_vid 2_redy.mp4
+[17:42:30]   Рендер начат
+[17:42:35]   Рендер завершен за 00:00:05.81
+[17:42:35] [11/14] Обработка: ray ban
+[17:42:35]   Найдены файлы: first=1.png, last=2.png, video=vid 1.mp4
+[17:42:35]   Layout: square_1x1
+[17:42:35]   Длительность input video: 10.042 сек
+[17:42:35]   Музыка: mixkit-beautiful-dream-493.mp3
+[17:42:35]   Output: ray ban_vid 1_redy.mp4
+[17:42:35]   Рендер начат
+[17:42:43]   Рендер завершен за 00:00:07.94
+[17:42:43] [12/14] Обработка: the north face
+[17:42:43]   Найдены файлы: first=1.png, last=2.png, video=vid 1.mp4
+[17:42:43]   Layout: square_1x1
+[17:42:43]   Длительность input video: 9.750 сек
+[17:42:43]   Музыка: Crystal Castles - Transgender (Remix).mp3
+[17:42:43]   Output: the north face_vid 1_redy.mp4
+[17:42:43]   Рендер начат
+[17:42:52]   Рендер завершен за 00:00:09.05
+[17:42:52] [13/14] Обработка: vogue
+[17:42:52]   Найдены файлы: first=1.png, last=2.png, video=vid 1.mp4
+[17:42:52]   Layout: square_1x1
+[17:42:52]   Длительность input video: 10.042 сек
+[17:42:52]   Музыка: BONES_HDMI_PXVL_Remix.mp3
+[17:42:52]   Output: vogue_vid 1_redy.mp4
+[17:42:52]   Рендер начат
+[17:43:01]   Рендер завершен за 00:00:08.94
+[17:43:01] [14/14] Обработка: лель
+[17:43:01]   Найдены файлы: first=1.png, last=2.png, video=vid 1.mp4
+[17:43:01]   Layout: square_1x1
+[17:43:01]   Длительность input video: 10.042 сек
+[17:43:01]   Музыка: 1533753103_1533752179_pharaoh-smart.mp3
+[17:43:01]   Output: лель_vid 1_redy.mp4
+[17:43:01]   Рендер начат
+[17:43:09]   Рендер завершен за 00:00:07.82
+[17:43:09] Успешно: 13
+[17:43:09] С ошибкой: 1
+[17:43:09] Общее время: 00:01:04.79
+[17:43:09] JSON отчет: render_report_20260331_174309.json
+[10:53:41] [1/1] Обработка: 1
+[10:53:41]   Найдены файлы: first=1.png, last=2.png, video=kling_20260328_Image_to_Video_Inside_a_f_188_0.mp4
+[10:53:41]   Layout: square_1x1
+[10:53:41]   Длительность input video: 5.083 сек
+[10:53:41]   Музыка: mixkit-beautiful-dream-493.mp3
+[10:53:41]   Output: 1_kling_20260328_Image_to_Video_Inside_a_f_188_0_redy.mp4
+[10:53:41]   Рендер начат
+[10:53:43]   Рендер завершен за 00:00:02.00
