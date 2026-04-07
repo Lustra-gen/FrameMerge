@@ -3,6 +3,7 @@ import random
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
@@ -128,6 +129,36 @@ def run_ffmpeg(command: Sequence[str]) -> None:
     if result.stderr.strip():
         # При -loglevel error сюда попадут только ошибки, но код возврата уже проверен выше.
         pass
+
+
+def extract_last_frame_from_video(video_path: Path, output_image_path: Path) -> None:
+    seek_offsets_seconds = [0.001, 0.05, 0.2, 1.0]
+    ensure_dir(output_image_path.parent)
+
+    for offset in seek_offsets_seconds:
+        command = [
+            "ffmpeg",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-sseof",
+            f"-{offset:.3f}",
+            "-i",
+            str(video_path),
+            "-frames:v",
+            "1",
+            str(output_image_path),
+        ]
+        try:
+            run_quiet_cmd(command)
+        except RuntimeError:
+            continue
+
+        if output_image_path.exists() and output_image_path.stat().st_size > 0:
+            return
+
+    raise RuntimeError(f"Не удалось извлечь последний кадр из видео: {video_path}")
 
 
 def probe_media_dimensions(file_path: Path) -> tuple[int, int]:
@@ -520,7 +551,7 @@ def find_named_asset(
     return None
 
 
-def find_assets(folder: Path, config: dict[str, Any]) -> tuple[Path, Path, Path]:
+def find_assets(folder: Path, config: dict[str, Any]) -> tuple[Path, Path | None, Path]:
     naming = config.get("naming", {})
     naming_mode = str(config.get("naming_mode", "exact_or_contains")).lower()
     image_extensions = config.get("image_extensions", [])
@@ -575,8 +606,6 @@ def find_assets(folder: Path, config: dict[str, Any]) -> tuple[Path, Path, Path]
 
     if first_path is None:
         raise FileNotFoundError(f"Не найден first frame в '{folder.name}'. Файлы: {files_snapshot}")
-    if last_path is None:
-        raise FileNotFoundError(f"Не найден last frame в '{folder.name}'. Файлы: {files_snapshot}")
     if video_path is None:
         raise FileNotFoundError(f"Не найден video в '{folder.name}'. Файлы: {files_snapshot}")
 
@@ -595,66 +624,75 @@ def process_folder(
 
     log_message(config, f"[{index}/{total}] Обработка: {folder.name}")
     first_path, last_path, video_path = find_assets(folder, config)
-    log_message(config, f"  Найдены файлы: first={first_path.name}, last={last_path.name}, video={video_path.name}")
 
-    selected_layout = detect_layout(first_path, last_path, video_path, config)
-    layouts = config.get("layouts", {})
-    if selected_layout not in layouts:
-        raise ValueError(f"layout '{selected_layout}' отсутствует в config['layouts']")
+    with tempfile.TemporaryDirectory(prefix="framemerge_") as temp_dir_str:
+        if last_path is None:
+            temp_dir = Path(temp_dir_str)
+            extracted_last_path = temp_dir / f"{video_path.stem}_last_frame.png"
+            extract_last_frame_from_video(video_path, extracted_last_path)
+            last_path = extracted_last_path
+            log_message(config, "  Last frame не найден как изображение, использован последний кадр из video")
 
-    layout_cfg = layouts[selected_layout]
-    template_path = resolve_path_from_base(layout_cfg["template_path"])
-    if not template_path.exists():
-        raise FileNotFoundError(f"Не найден template_path: {template_path}")
+        log_message(config, f"  Найдены файлы: first={first_path.name}, last={last_path.name}, video={video_path.name}")
 
-    duration = probe_video_duration(video_path)
-    log_message(config, f"  Layout: {selected_layout}")
-    log_message(config, f"  Длительность input video: {duration:.3f} сек")
+        selected_layout = detect_layout(first_path, last_path, video_path, config)
+        layouts = config.get("layouts", {})
+        if selected_layout not in layouts:
+            raise ValueError(f"layout '{selected_layout}' отсутствует в config['layouts']")
 
-    music_path = choose_music_track_for_folder(music_pool, used_music_tracks)
-    if music_path is not None:
-        log_message(config, f"  Музыка: {music_path.name}")
+        layout_cfg = layouts[selected_layout]
+        template_path = resolve_path_from_base(layout_cfg["template_path"])
+        if not template_path.exists():
+            raise FileNotFoundError(f"Не найден template_path: {template_path}")
 
-    output_dir = resolve_path_from_base(config.get("output_dir", "output"))
-    ensure_dir(output_dir)
+        duration = probe_video_duration(video_path)
+        log_message(config, f"  Layout: {selected_layout}")
+        log_message(config, f"  Длительность input video: {duration:.3f} сек")
 
-    output_suffix = str(config.get("output_suffix", "_redy"))
-    output_name = f"{folder.name}_{video_path.stem}{output_suffix}.mp4"
-    output_path = output_dir / output_name
+        music_path = choose_music_track_for_folder(music_pool, used_music_tracks)
+        if music_path is not None:
+            log_message(config, f"  Музыка: {music_path.name}")
 
-    fps = int(config.get("fps", 30))
-    render_cfg = config.get("render", {})
+        output_dir = resolve_path_from_base(config.get("output_dir", "output"))
+        ensure_dir(output_dir)
 
-    command = build_ffmpeg_command(
-        template_path=template_path,
-        first_path=first_path,
-        last_path=last_path,
-        video_path=video_path,
-        output_path=output_path,
-        layout_cfg=layout_cfg,
-        render_cfg=render_cfg,
-        fps=fps,
-        duration=duration,
-        music_path=music_path,
-    )
+        output_suffix = str(config.get("output_suffix", "_redy"))
+        output_name = f"{folder.name}_{video_path.stem}{output_suffix}.mp4"
+        output_path = output_dir / output_name
 
-    log_message(config, f"  Output: {output_path.name}")
-    log_message(config, "  Рендер начат")
-    run_ffmpeg(command)
-    elapsed = time.time() - started_at
-    log_message(config, f"  Рендер завершен за {format_seconds(elapsed)}")
+        fps = int(config.get("fps", 30))
+        render_cfg = config.get("render", {})
 
-    return {
-        "folder_name": folder.name,
-        "status": "success",
-        "layout": selected_layout,
-        "input_video": video_path.name,
-        "output_video": output_path.name,
-        "duration_seconds": round(duration, 6),
-        "music_file": music_path.name if music_path is not None else None,
-        "music_path": str(music_path) if music_path is not None else None,
-        "processed_at": datetime.now().isoformat(timespec="seconds"),
-    }
+        command = build_ffmpeg_command(
+            template_path=template_path,
+            first_path=first_path,
+            last_path=last_path,
+            video_path=video_path,
+            output_path=output_path,
+            layout_cfg=layout_cfg,
+            render_cfg=render_cfg,
+            fps=fps,
+            duration=duration,
+            music_path=music_path,
+        )
+
+        log_message(config, f"  Output: {output_path.name}")
+        log_message(config, "  Рендер начат")
+        run_ffmpeg(command)
+        elapsed = time.time() - started_at
+        log_message(config, f"  Рендер завершен за {format_seconds(elapsed)}")
+
+        return {
+            "folder_name": folder.name,
+            "status": "success",
+            "layout": selected_layout,
+            "input_video": video_path.name,
+            "output_video": output_path.name,
+            "duration_seconds": round(duration, 6),
+            "music_file": music_path.name if music_path is not None else None,
+            "music_path": str(music_path) if music_path is not None else None,
+            "processed_at": datetime.now().isoformat(timespec="seconds"),
+        }
 
 
 def main() -> None:
