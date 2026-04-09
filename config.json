@@ -99,13 +99,13 @@
       "fit_mode": "cover",
       "slots": {
         "first": {
-          "x": 664,
+          "x": 171,
           "y": 601,
           "w": 244,
           "h": 436
         },
         "last": {
-          "x": 171,
+          "x": 664,
           "y": 601,
           "w": 244,
           "h": 436
@@ -157,7 +157,9 @@
   "music": {
     "enabled": true,
     "directory": "assets/music",
-    "extensions": [".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg", ".opus"]
+    "extensions": [".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg", ".opus"],
+    "recursive": true,
+    "ignored_directories": ["ignore"]
   },
 
   "logging": {

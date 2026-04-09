@@ -1,0 +1,23 @@
+# Keep directory structure, ignore content files in assets/input/output.
+
+# assets: keep folder, keep music + music/ignor folders, ignore all files inside.
+/assets/*
+!/assets/music/
+!/assets/.gitkeep
+
+/assets/music/**
+!/assets/music/ignor/
+!/assets/music/.gitkeep
+
+/assets/music/ignor/**
+!/assets/music/ignor/.gitkeep
+
+# input: keep folder only.
+/input/**
+!/input/
+!/input/.gitkeep
+
+# output: keep folder only.
+/output/**
+!/output/
+!/output/.gitkeep

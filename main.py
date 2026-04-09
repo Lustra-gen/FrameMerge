@@ -161,6 +161,26 @@ def extract_last_frame_from_video(video_path: Path, output_image_path: Path) -> 
     raise RuntimeError(f"Не удалось извлечь последний кадр из видео: {video_path}")
 
 
+def extract_first_frame_from_video(video_path: Path, output_image_path: Path) -> None:
+    ensure_dir(output_image_path.parent)
+    command = [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        str(video_path),
+        "-frames:v",
+        "1",
+        str(output_image_path),
+    ]
+    run_quiet_cmd(command)
+
+    if not output_image_path.exists() or output_image_path.stat().st_size <= 0:
+        raise RuntimeError(f"Не удалось извлечь первый кадр из видео: {video_path}")
+
+
 def probe_media_dimensions(file_path: Path) -> tuple[int, int]:
     command = [
         "ffprobe",
@@ -233,14 +253,42 @@ def probe_video_duration(video_path: Path) -> float:
     return duration
 
 
-def list_music_files(music_dir: Path, allowed_extensions: Sequence[str]) -> list[Path]:
+def list_music_files(
+    music_dir: Path,
+    allowed_extensions: Sequence[str],
+    recursive: bool,
+    ignored_directories: Sequence[str],
+) -> list[Path]:
     if not music_dir.exists():
         raise FileNotFoundError(f"Папка с музыкой не найдена: {music_dir}")
     if not music_dir.is_dir():
         raise NotADirectoryError(f"Путь с музыкой не является папкой: {music_dir}")
 
-    music_files = list_allowed_files(music_dir, allowed_extensions)
+    ignored = {name.strip().lower() for name in ignored_directories if name.strip()}
+
+    if not recursive:
+        music_files = list_allowed_files(music_dir, allowed_extensions)
+    else:
+        music_files = []
+        for file in music_dir.rglob("*"):
+            if not file.is_file() or not is_allowed_extension(file, allowed_extensions):
+                continue
+
+            relative_parts = [part.lower() for part in file.relative_to(music_dir).parts[:-1]]
+            if any(part in ignored for part in relative_parts):
+                continue
+
+            music_files.append(file)
+
+        music_files.sort(key=lambda file: str(file.relative_to(music_dir)).lower())
+
     if not music_files:
+        if recursive:
+            ignored_text = ", ".join(sorted(ignored)) if ignored else "нет"
+            raise FileNotFoundError(
+                "В папке с музыкой нет подходящих файлов с учетом фильтрации "
+                f"(recursive={recursive}, ignored_directories={ignored_text}): {music_dir}"
+            )
         raise FileNotFoundError(f"В папке с музыкой нет подходящих файлов: {music_dir}")
 
     return music_files
@@ -256,7 +304,20 @@ def build_music_pool(config: dict[str, Any]) -> list[Path]:
         "extensions",
         [".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg", ".opus"],
     )
-    music_files = list_music_files(music_dir, music_extensions)
+    music_recursive = bool(music_cfg.get("recursive", True))
+    ignored_directories_raw = music_cfg.get("ignored_directories", ["ignore"])
+    ignored_directories = (
+        [str(item) for item in ignored_directories_raw]
+        if isinstance(ignored_directories_raw, Sequence) and not isinstance(ignored_directories_raw, str)
+        else ["ignore"]
+    )
+
+    music_files = list_music_files(
+        music_dir=music_dir,
+        allowed_extensions=music_extensions,
+        recursive=music_recursive,
+        ignored_directories=ignored_directories,
+    )
     random.shuffle(music_files)
     return music_files
 
@@ -551,7 +612,7 @@ def find_named_asset(
     return None
 
 
-def find_assets(folder: Path, config: dict[str, Any]) -> tuple[Path, Path | None, Path]:
+def find_assets(folder: Path, config: dict[str, Any]) -> tuple[Path | None, Path | None, Path]:
     naming = config.get("naming", {})
     naming_mode = str(config.get("naming_mode", "exact_or_contains")).lower()
     image_extensions = config.get("image_extensions", [])
@@ -604,8 +665,6 @@ def find_assets(folder: Path, config: dict[str, Any]) -> tuple[Path, Path | None
 
     files_snapshot = ", ".join(list_files(folder)) or "нет файлов"
 
-    if first_path is None:
-        raise FileNotFoundError(f"Не найден first frame в '{folder.name}'. Файлы: {files_snapshot}")
     if video_path is None:
         raise FileNotFoundError(f"Не найден video в '{folder.name}'. Файлы: {files_snapshot}")
 
@@ -626,11 +685,27 @@ def process_folder(
     first_path, last_path, video_path = find_assets(folder, config)
 
     with tempfile.TemporaryDirectory(prefix="framemerge_") as temp_dir_str:
+        temp_dir = Path(temp_dir_str)
+        extracted_first_from_video = False
+        extracted_last_from_video = False
+
+        if first_path is None:
+            extracted_first_path = temp_dir / f"{video_path.stem}_first_frame.png"
+            extract_first_frame_from_video(video_path, extracted_first_path)
+            first_path = extracted_first_path
+            extracted_first_from_video = True
+
         if last_path is None:
-            temp_dir = Path(temp_dir_str)
             extracted_last_path = temp_dir / f"{video_path.stem}_last_frame.png"
             extract_last_frame_from_video(video_path, extracted_last_path)
             last_path = extracted_last_path
+            extracted_last_from_video = True
+
+        if extracted_first_from_video and extracted_last_from_video:
+            log_message(config, "  First и last не найдены как изображения, использованы кадры из video")
+        elif extracted_first_from_video:
+            log_message(config, "  First frame не найден как изображение, использован первый кадр из video")
+        elif extracted_last_from_video:
             log_message(config, "  Last frame не найден как изображение, использован последний кадр из video")
 
         log_message(config, f"  Найдены файлы: first={first_path.name}, last={last_path.name}, video={video_path.name}")
@@ -723,7 +798,8 @@ def main() -> None:
 
     if music_cfg.get("enabled", False) and len(music_pool) < len(folders):
         raise ValueError(
-            "Недостаточно музыкальных файлов для уникального выбора без повторов: "
+            "Недостаточно музыкальных файлов для уникального выбора без повторов "
+            "после фильтрации music.recursive/music.ignored_directories: "
             f"треков={len(music_pool)}, папок={len(folders)}"
         )
 
